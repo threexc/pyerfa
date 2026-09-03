@@ -116,3 +116,6 @@ strict = true
 [[tool.mypy.overrides]]
 module = ["erfa"]
 implicit_reexport = true
+
+[tool.uv]
+prerelease = "allow"
