@@ -69,6 +69,10 @@ jobs:
         fetch-depth: 0
         submodules: true
         persist-credentials: false
+    - name: Fetch tags from upstream
+      # setuptools_scm needs the release tags to compute the version; forks
+      # don't carry tags added to liberfa/pyerfa after they were created.
+      run: git fetch --tags --no-recurse-submodules https://github.com/liberfa/pyerfa.git
     - name: Set up Python
       uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
       with:
@@ -112,6 +116,10 @@ jobs:
         fetch-depth: 0
         submodules: true
         persist-credentials: false
+    - name: Fetch tags from upstream
+      # setuptools_scm needs the release tags to compute the version; forks
+      # don't carry tags added to liberfa/pyerfa after they were created.
+      run: git fetch --tags --no-recurse-submodules https://github.com/liberfa/pyerfa.git
     - name: Set up Python
       uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
     - name: Install APT packages
