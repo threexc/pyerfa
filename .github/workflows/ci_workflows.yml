@@ -30,7 +30,7 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest, windows-11-arm]
+        os: [ubuntu-latest, macos-latest, windows-latest, windows-11-arm, ubuntu-24.04-riscv]
         python: ['3']
         toxenv: [test]
         toxargs: [-v]
@@ -58,9 +58,15 @@ jobs:
 
           - name: Type checking with mypy
             os: ubuntu-latest
-            python: '3.x'
+            python: '3'
             toxenv: mypy
             toxargs: -v
+
+    env:
+      # PyPI has no riscv64 wheels for numpy, so get them from RISE's index
+      # instead of building from source. pip ignores these when empty.
+      PIP_EXTRA_INDEX_URL: ${{ matrix.os == 'ubuntu-24.04-riscv' && 'https://pypi.riseproject.dev/simple/' || '' }}
+      PIP_ONLY_BINARY: ${{ matrix.os == 'ubuntu-24.04-riscv' && 'numpy' || '' }}
 
     steps:
     - name: Checkout code
@@ -74,7 +80,7 @@ jobs:
       # don't carry tags added to liberfa/pyerfa after they were created.
       run: git fetch --tags --no-recurse-submodules https://github.com/liberfa/pyerfa.git
     - name: Set up Python
-      uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.4.2
+      uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
       with:
         activate-environment: true
         python-version: ${{ matrix.python }}
