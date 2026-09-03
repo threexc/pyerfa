@@ -74,6 +74,13 @@ skip = [
     "cp314t-*",
 ]
 
+# PyPI has no riscv64 wheels for numpy, so get them from RISE's index instead of
+# building from source.
+[[tool.cibuildwheel.overrides]]
+select = "*-manylinux_riscv64"
+inherit.environment = "append"
+environment = { PIP_EXTRA_INDEX_URL = "https://pypi.riseproject.dev/simple/", PIP_ONLY_BINARY = "numpy" }
+
 [tool.ruff.lint]
 extend-select = [
     "ARG",
@@ -116,6 +123,3 @@ strict = true
 [[tool.mypy.overrides]]
 module = ["erfa"]
 implicit_reexport = true
-
-[tool.uv]
-prerelease = "allow"
